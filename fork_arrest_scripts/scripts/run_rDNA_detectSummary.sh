@@ -44,6 +44,8 @@ if [ "$#" -lt 2 ]; then
   >&2 echo "pos_boundary: position boundary to use for pause aggregation (default: 8855)"
   >&2 echo "pauseLocThresKb: pause-location-from-end threshold in kb to mark discards (default: 5)"
   >&2 echo "n: the s.d. prefactor to filter pauses by, must be an integer (default: 3)"
+  >&2 echo "window_T: thymidines in the sliding-average window used to find steps (default: 290)"
+  >&2 echo "peak_spacing: minimum distance between two steps, in multiples of 3 x window_T (default: 5)"
   exit 1;
 fi
 
@@ -87,6 +89,8 @@ number=${8:-13}
 pos_boundary=${9:-8855}
 pauseLocThresKb=${10:-5}
 n=${11:-3}
+window_T=${12:-290}
+peak_spacing=${13:-5}
 
 # check that ref_fasta and bed_file_with_features exist
 if [ ! -f "$ref_fasta" ]; then
@@ -105,6 +109,12 @@ if ! [[ "$n" =~ ^[0-9]+$ ]]; then
   exit 1;
 fi
 
+# check that window_T and peak_spacing are positive integers
+if ! [[ "$window_T" =~ ^[1-9][0-9]*$ ]] || ! [[ "$peak_spacing" =~ ^[1-9][0-9]*$ ]]; then
+  >&2 echo "window_T and peak_spacing must be positive integers"
+  exit 1;
+fi
+
 # load python, samtools
 source load_package.sh -python -samtools -miller
 
@@ -117,10 +127,11 @@ source load_git_repo_labels.sh
   echo "# from commit ${COMMITSTR:-NA} generated at ${TIMENOW:-NA} by ${config[name]:-NA} <${config[email]:-NA}>";
   echo "# using $modBAM";
   echo "# slurm job name: ${SLURM_JOB_NAME:-NA}";
+  echo "# step window: 3 x ${window_T} T; minimum spacing between steps: ${peak_spacing} x 3 x ${window_T} T";
 
   # find pauses
   samtools view -h -e "rlen>=30000" "$modBAM" | python convert_modBAM_to_detect.py --fasta "$ref_fasta" |\
-    python rDNA_detectSummary.py "$outputDir" "$n";
+    python rDNA_detectSummary.py "$outputDir" "$n" "$window_T" "$peak_spacing";
 
 } > "$outputDir"/job_summary.txt
 
