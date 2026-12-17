@@ -30,10 +30,15 @@ def parse_fai(fai_file):
     return contig_sizes
 
 def parse_origins(origins_file):
-    """Parse the origins file, skipping the header row."""
+    """Parse the origins file. A header row is skipped only if one is present.
+
+    Earlier versions of this script always skipped the first line. The files made by the
+    figure scripts have no header, so the first event of every file was not counted.
+    The first line is now skipped only when its second column is not an integer.
+    """
     origins = {}
     with open(origins_file, 'r') as f:
-        header = True
+        first_line = True
         for line in f:
             line = line.strip()  # Remove leading/trailing whitespace
 
@@ -41,13 +46,17 @@ def parse_origins(origins_file):
             if not line:
                 continue
 
-            # Process the header
-            if header:
-                header = False
-                continue
-
             # Split line into parts
             parts = line.split("\t")
+
+            # Skip the first line only if it is a header (second column not an integer)
+            if first_line:
+                first_line = False
+                if len(parts) >= 2:
+                    try:
+                        int(parts[1])
+                    except ValueError:
+                        continue
 
             # Ensure we have exactly two parts: contig and position
             if len(parts) < 2:

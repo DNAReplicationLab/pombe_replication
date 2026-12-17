@@ -8,7 +8,12 @@
 # not, please Email the author.
 # ----------------------------------------------------------
 
-# Usage: < path.to.detect.file python rDNA_detectSummary.py outputDirectory [n_sd_prefactor]
+# Usage: < path.to.detect.file python rDNA_detectSummary.py outputDirectory [n_sd_prefactor] [window_T] [peak_spacing]
+# window_T: number of thymidines in the sliding-average window (default 290). The step between two consecutive
+#           windows is measured over 3 x window_T thymidines.
+# peak_spacing: minimum distance between two detected steps, in multiples of 3 x window_T (default 5).
+# The defaults (290, 5) are the settings used for the rDNA of dataset IDS_65 in Diez-Santos et al.
+# The unique genome in all three datasets, and the rDNA of IDS_52 and IDS_126, were run with 300 and 1.
 # example commands where the input is a mod bam file:
 #   samtools view -h test_output.mod.bam | python convert_modBAM_to_detect.py | python rDNA_detectSummary.py output_dir
 # example commands where the input is a detect file:
@@ -53,6 +58,20 @@ if len(sys.argv) > 2:
 else:
     prefactor = 3
 
+# get the window size (in thymidines) and the minimum spacing between peaks (in multiples of 3 x window)
+if len(sys.argv) > 3 and sys.argv[3] != "":
+    win_arg = int(sys.argv[3])
+else:
+    win_arg = 290
+
+if len(sys.argv) > 4 and sys.argv[4] != "":
+    peak_spacing_arg = int(sys.argv[4])
+else:
+    peak_spacing_arg = 5
+
+if win_arg < 1 or peak_spacing_arg < 1:
+    raise ValueError('window_T and peak_spacing must be positive integers')
+
 # create output directory if it doesn't exist
 if not os.path.exists(outputDir):
     os.makedirs(outputDir)
@@ -60,9 +79,9 @@ if not os.path.exists(outputDir):
 # set various thresholds
 detectThres = 0.5  # threshold to mark T at a site as BrdU
 readThres = 0.05  # threshold to mark a read as nascent
-win = 290  # window size to calculate a sliding average per read
+win = win_arg  # window size to calculate a sliding average per read (default 290)
 sWin = win * 3  # window size used while calculating BrdU steps between two consecutive windows
-lWin = sWin * 5  # two detected peaks in step size vs coordinate should be at least this distance apart.
+lWin = sWin * peak_spacing_arg  # (default 5) two detected peaks in step size vs coordinate should be at least this distance apart.
 # set to 1 to disable as that is the lowest possible distance between two peaks anyway.
 # theoretically, based on our filter structure, this should be set to some factor times sWin,
 # depending on our tolerance.
