@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "pombe_replication: analysis and figure scripts for single-molecule mapping of replication dynamics in fission yeast"
+abstract: "Scripts used for data analysis and plotting in the manuscript 'Single-molecule sequencing maps replication dynamics across the fission yeast genome, including centromeres' (Nucleic Acids Research). The data are available from Zenodo under the DOI 10.5281/zenodo.15365203."
+authors:
+  - family-names: "Díez Santos"
+    given-names: "Isabel"
+    orcid: "https://orcid.org/0000-0003-3929-1776"
+  - family-names: "Thiyagarajan"
+    given-names: "Sathish"
+    orcid: "https://orcid.org/0000-0001-8545-8886"
+  - family-names: "Nieduszynski"
+    given-names: "Conrad A."
+    orcid: "https://orcid.org/0000-0003-2001-076X"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/DNAReplicationLab/pombe_replication"
+keywords:
+  - DNA replication
+  - Schizosaccharomyces pombe
+  - nanopore sequencing
+  - DNAscent
+  - replication fork pausing
