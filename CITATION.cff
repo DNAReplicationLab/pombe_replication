@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata from this file."
 type: software
 title: "pombe_replication: analysis and figure scripts for single-molecule mapping of replication dynamics in fission yeast"
-abstract: "Scripts used for data analysis and plotting in the manuscript 'Single-molecule sequencing maps replication dynamics across the fission yeast genome, including centromeres' (Nucleic Acids Research). The data are available from Zenodo under the DOI 10.5281/zenodo.15365203."
+abstract: "Scripts used for data analysis and plotting in the manuscript 'Single-molecule sequencing maps replication dynamics across the fission yeast genome, including centromeres' (Nucleic Acids Research). The data are available from Zenodo under the DOI 10.5281/zenodo.15365202."
 authors:
   - family-names: "Díez Santos"
     given-names: "Isabel"
@@ -13,7 +13,7 @@ authors:
   - family-names: "Nieduszynski"
     given-names: "Conrad A."
     orcid: "https://orcid.org/0000-0003-2001-076X"
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/DNAReplicationLab/pombe_replication"
 keywords:

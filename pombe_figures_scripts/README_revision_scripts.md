@@ -7,7 +7,7 @@ do not need the `fork_arrest` `config` files. Each is run as
 python <script> /path/to/input_dir /path/to/output_dir
 ```
 
-where `input_dir` holds the files downloaded from Zenodo (DOI 10.5281/zenodo.15365203) and `output_dir` receives the
+where `input_dir` holds the files downloaded from Zenodo (DOI 10.5281/zenodo.15365202) and `output_dir` receives the
 tables and figures. Three of the Zenodo files are zip archives (`pause_sites-AW2224_assembly.zip`,
 `pause_sites-rDNA.zip` and `brdU_positive_read_ids-ASM294v2.zip`): unpack them into `input_dir`, so that every file sits
 directly in that folder. The input files of each script are listed, by their Zenodo file names, at the top of the script.
